@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ accion }} Producto</h2>
+<form method="post" class="form-general" enctype="multipart/form-data">
+  <div class="mb-3">
+    <input type="text" name="nombre" class="form-control" placeholder="Nombre" value="{{ producto.nombre if producto }}" required>
+  </div>
+  <div class="mb-3">
+    <textarea name="descripcion" class="form-control" placeholder="Descripción">{{ producto.descripcion if producto }}</textarea>
+  </div>
+  <div class="mb-3">
+    <input type="number" name="precio" class="form-control" placeholder="Precio" value="{{ producto.precio if producto }}" step="0.01" required>
+  </div>
+  <div class="mb-3">
+    <input type="number" name="stock" class="form-control" placeholder="Stock" value="{{ producto.stock if producto }}" required>
+  </div>
+  <div class="mb-3">
+    <input type="text" name="categoria" class="form-control" placeholder="Categoría" value="{{ producto.categoria if producto }}">
+  </div>
+  <div class="mb-3">
+    <select name="estado" class="form-select">
+      <option value="activo" {% if producto and producto.estado=='activo' %}selected{% endif %}>Activo</option>
+      <option value="inactivo" {% if producto and producto.estado=='inactivo' %}selected{% endif %}>Inactivo</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="imagen">Imagen del producto</label>
+    <input type="file" name="imagen" id="imagen" accept="image/*" class="form-control">
+  </div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+{% endblock %}

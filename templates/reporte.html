@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Reporte de ventas</h2>
+<table class="table-reporte">
+  <thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Método</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for v in ventas %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.fecha }}</td>
+        <td>{{ v.cliente }}</td>
+        <td>${{ '%.2f'|format(v.total) }}</td>
+        <td>{{ v.metodo_pago }}</td>
+        <td><a href="/factura/{{ v.id }}" class="btn btn-product btn-small">Ver factura</a> <a href="/factura/{{ v.id }}/pdf" class="btn btn-primary btn-small">PDF</a></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+
+
+<table class="table table-striped">
+  <thead>
+    <tr><th>ID</th><th>Usuario</th><th>Producto</th><th>Cantidad</th><th>Fecha</th></tr>
+  </thead>
+  <tbody>
+    {% for v in ventas %}
+    <tr>
+      <td>{{ v.id }}</td>
+      <td>{{ v.usuario_nombre }}</td>
+      <td>{{ v.producto_nombre }}</td>
+      <td>{{ v.cantidad }}</td>
+      <td>{{ v.fecha_compra }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

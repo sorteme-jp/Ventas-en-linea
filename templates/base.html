@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Empresa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/estilos.css">  
+</head>
+<body>
+  <header class="bg-red-600 text-white p-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div><strong>Algo Merkar</strong></div>
+      <nav>
+    {% if session.get('user') and session.get('user').get('rol') == 'admin' %}
+      <a class="nav-link" href="{{ url_for('productos.nuevo_producto') }}">Nuevo producto</a>
+    {% endif %}
+
+        <a class="text-white me-2" href="/">Productos</a>
+        <a class="text-white me-2" href="/carrito">Carrito</a>
+        <a class="text-white me-2" href="/reporte">Reportes</a>
+        {% if session.get('user') %}
+          <span class="text-white">Bienvenido {{ session.user.nombre }}</span>
+          <a class="text-white ms-2" href="/logout">Salir</a>
+        {% else %}
+          <a class="text-white ms-2" href="/login">Iniciar sesión</a>
+          <a class="text-white ms-2" href="/registro">Registrarse</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container mt-4">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="text-center mt-4 mb-4"><small>Algo Merkar</small></footer>
+  <script src="/static/scripts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+</body>
+</html>

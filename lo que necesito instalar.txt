@@ -1,0 +1,10 @@
+Proyecto: Sistema de Ventas en Línea 
+Instrucciones:
+
+1. Arranca XAMPP (Apache + MySQL).
+2. En phpMyAdmin ejecuta crear_bd.sql.
+3. Instala dependencias: python -m pip install -r requirements.txt
+4. Ejecuta: python app.py
+5. Abre: http://127.0.0.1:5000
+
+Admin: admin@gmail.com / 1234

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tu carrito</h2>
+{% if items and items|length > 0 %}
+  <table class="table-default">
+    <thead><tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th><th>Acción</th></tr></thead>
+    <tbody>
+      {% for it in items %}
+        <tr>
+          <td>{{ it.producto.nombre }}</td>
+          <td>{{ it.cantidad }}</td>
+          <td>${{ '%.2f'|format(it.subtotal) }}</td>
+          <td><a href="/carrito/quitar/{{ it.producto.id }}" class="btn btn-cart btn-small">Quitar</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h4>Total: ${{ '%.2f'|format(total) }}</h4>
+  <form method="post" action="/carrito/checkout">
+    <div class="mb-3">
+      <label>Método de pago</label>
+      <select name="metodo" class="form-select">
+        <option value="Efectivo">Efectivo</option>
+        <option value="Tarjeta">Tarjeta</option>
+      </select>
+    </div>
+    <button class="btn btn-cart" type="submit">Finalizar compra</button>
+  </form>
+{% else %}
+  <p>Tu carrito está vacío. <a href="/">Ver productos</a></p>
+{% endif %}
+{% endblock %}

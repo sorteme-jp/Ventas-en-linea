@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Catálogo de productos</h2>
+
+<div class="row">
+  {% for p in productos %}
+  <div class="col-md-3">
+    <div class="card mb-3 producto-card">
+      <img src="{{ url_for('static', filename='img/productos/' + (p.imagen if p.imagen else 'no_image.png')) }}" class="card-img-top" alt="{{ p.nombre }}" style="width:100%;height:150px;object-fit:cover;">
+      <div class="card-body">
+        <h5 class="card-title">{{ p.nombre }}</h5>
+        <p class="card-text">{{ p.descripcion[:80] }}{% if p.descripcion|length > 80 %}...{% endif %}</p>
+        <p><strong>${{ p.precio }}</strong></p>
+        <p>Stock: {{ p.stock if p.stock is not none else 'N/A' }}</p>
+
+        {% if session.get('user') and session.get('user').get('rol') == 'admin' %}
+          <a href="{{ url_for('productos.editar_producto', id=p.id) }}" class="btn btn-sm btn-warning">Editar</a>
+          <form action="{{ url_for('productos.eliminar_producto', id=p.id) }}" method="post" style="display:inline;">
+            <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Eliminar este producto?')">Eliminar</button>
+          </form>
+        {% else %}
+          <form method="post" action="{{ url_for('carrito_agregar', prod_id=p.id) }}">
+            <input type="number" name="cantidad" value="1" min="1" style="width:70px;">
+            <button class="btn btn-sm btn-success" type="submit">Comprar</button>
+          </form>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

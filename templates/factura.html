@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3>Factura N° {{ venta.id }}</h3>
+  <p>Fecha: {{ venta.fecha }}</p>
+  <p>Cliente: {{ venta.cliente_nombre }} - {{ venta.cliente_correo }}</p>
+  <p>Método de pago: {{ venta.metodo_pago }}</p>
+
+  <table class="table-default">
+    <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      {% set total = 0 %}
+      {% for it in items %}
+        <tr>
+          <td>{{ it.producto_nombre }}</td>
+          <td>{{ it.cantidad }}</td>
+          <td>${{ '%.2f'|format(it.precio_unitario) }}</td>
+          <td>${{ '%.2f'|format(it.cantidad * it.precio_unitario) }}</td>
+        </tr>
+        {% set total = total + (it.cantidad * it.precio_unitario) %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% set iva = total * 0.19 %}
+  <h5>Subtotal: ${{ '%.2f'|format(total) }}</h5>
+  <h5>IVA (19%): ${{ '%.2f'|format(iva) }}</h5>
+  <h3>Total: ${{ '%.2f'|format(total + iva) }}</h3>
+
+  <a href="/factura/{{ venta.id }}/pdf" class="btn btn-primary btn-small">Descargar factura en PDF</a>
+</div>
+{% endblock %}
