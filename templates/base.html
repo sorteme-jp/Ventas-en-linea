@@ -10,7 +10,7 @@
 <body>
   <header class="bg-red-600 text-white p-3">
     <div class="container d-flex justify-content-between align-items-center">
-      <div><strong>Algo Merkar</strong></div>
+      <div><strong>AlgoMerkar</strong></div>
       <nav>
     {% if session.get('user') and session.get('user').get('rol') == 'admin' %}
       <a class="nav-link" href="{{ url_for('productos.nuevo_producto') }}">Nuevo producto</a>
